@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+  rel="stylesheet"
+>
+  <meta charset="UTF-8">
+   <title>Request | mill!on</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  .hover-float {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hover-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+  .icon-hover {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    display: inline-block;
+  }
+
+  .icon-hover:hover {
+    transform: translateY(-2px) scale(1.08);
+    opacity: 0.85;
+  }
+
+  /* ★ ここ重要 */
+  :root {
+  --bs-primary: #e67e22;
+  --bs-primary-rgb: 230, 126, 34;
+
+  /* ★ ボタン専用（これが足りなかった） */
+  --bs-btn-bg: #e67e22;
+  --bs-btn-border-color: #e67e22;
+  --bs-btn-hover-bg: #d35400;
+  --bs-btn-hover-border-color: #d35400;
+}
+  .btn-primary {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #d35400;
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+  background-color: #e67e22 !important;
+  border-color: #e67e22 !important;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #d35400 !important;
+  border-color: #d35400 !important;
+}
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+}
+.site-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+
+  /* SVGをシャープに */
+  image-rendering: -webkit-optimize-contrast;
+
+  /* 位置調整 */
+  margin-top: 4px;
+  }
+  .site-logo {
+  height: 36px;
+  width: auto;
+}
+
+.nav-link-custom {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link-custom:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+/* カード共通レイアウト */
+.content-card .card-body {
+  text-align: center;
+  }
+
+.header-gradient {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 18% 28%, rgba(255,255,255,0.25), transparent 42%),
+    radial-gradient(circle at 78% 68%, rgba(255,255,255,0.25), transparent 45%),
+    linear-gradient(
+      135deg,
+      #ffb347,   /* 明るいオレンジ */
+      #ff9f1a,   /* メインオレンジ */
+      #e67e22    /* テーマオレンジ */
+    );
+
+  background-size: 220% 220%;
+}
+
+/* ヘッダー専用の軽いザラつき */
+.header-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    repeating-radial-gradient(
+      circle,
+      rgba(255,255,255,0.06) 0px,
+      rgba(255,255,255,0.06) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+}
+.profile-photo {
+  max-width: 350px;   /* 最大サイズだけ指定 */
+  width: 100%;        /* 親要素に合わせて縮む */
+  height: auto;       /* 縦横比を維持 */
+
+  border-radius: 16px; /* 四角＋少し角丸（0で完全な四角） */
+  display: block;
+  margin: 0 auto;     /* 中央寄せ */
+}
+
+.header-logo {
+  max-width: 200px;   /* ロゴの大きさ */
+  width: 100%;
+  height: auto;
+
+  display: block;
+  margin: 0 auto;
+}
+/* ヘッダーを画面上部に固定 */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  padding: 24px 0;
+  transition: padding 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* スクロール後（縮小状態を維持） */
+.site-header.is-shrink {
+  padding: 10px 0;
+}
+
+
+/* 縮んだ後（維持される） */
+.site-header.is-shrink {
+  padding: 10px 0;
+  backdrop-filter: blur(6px);
+}
+html {
+  scroll-padding-top: 64px;
+}
+
+#about,
+#works,
+#request,
+#contact {
+  scroll-margin-top: 64px;
+}
+
+/* ヘッダー高さ対策はここだけ */
+.profile-section {
+  padding-top: 56px;
+}
+
+/* アンカーずれ防止 */
+html {
+  scroll-padding-top: 64px;
+}
+.works-scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.work-item {
+  flex: 0 0 600px;
+  text-align: center;
+}
+
+.work-item p {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.video-thumb-link {
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.video-thumb-link img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.video-thumb-link:hover img {
+  transform: scale(1.04);
+  opacity: 0.9;
+}
+.video-thumb-link {
+  position: relative;
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.work-meta {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+
+  font-size: 11px;
+  line-height: 1;
+  padding: 6px 8px;
+
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+.video-thumb-link:hover .work-meta {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+<div class="site-header header-gradient text-white">
+  <div class="container">
+
+    <div class="d-flex align-items-center justify-content-between">
+  <img src="logo.png" alt="ロゴ" class="site-logo">
+
+  <nav class="d-flex gap-4">
+  <a href="index.html#about"
+     class="text-white text-decoration-none opacity-75 nav-link-custom">
+    About
+  </a>
+ <a href="works.html#works"
+     class="text-white text-decoration-none opacity-75 nav-link-custom">
+   Works
+  </a>
+  <a href="request.html"
+     class="text-white text-decoration-none opacity-75 nav-link-custom">
+    Request
+  </a>
+
+  <a href="contact.html"
+     class="text-white text-decoration-none opacity-75 nav-link-custom">
+    Contact
+  </a>
+</nav>
+</div>
+
+
+  </div>
+</div>
+
+
+
+
+ <!-- メイン -->
+<section id="works" class="my-5">
+  <h2 class="h5 fw-bold text-primary text-center mb-4">
+    Works
+  </h2>
+
+  <div class="works-scroll">
+
+    <div class="work-item">
+  <a href="https://www.youtube.com/watch?v=1HYA9WmYn5k"
+     target="_blank" rel="noopener"
+     class="video-thumb-link">
+
+    <img src="https://img.youtube.com/vi/1HYA9WmYn5k/hqdefault.jpg" alt="">
+
+    <span class="work-meta">
+      2025 / MV
+    </span>
+
+    
+
+  </a>
+  <p>Flyer! / 5人で歌ってみた</p>
+</div>
+   <div class="work-item">
+      <a href="https://www.youtube.com/watch?v=jFv8fr9ezAY"
+         target="_blank" rel="noopener"
+         class="video-thumb-link">
+        <img src="https://img.youtube.com/vi/jFv8fr9ezAY/hqdefault.jpg" alt="">
+        <span class="work-meta">
+      2024 / MV
+    </span>
+      </a>
+      <p>プレゼント / めろくる</p>
+    </div>
+    <div class="work-item">
+      <a href="https://www.youtube.com/watch?v=5Alg8VI7oi0"
+         target="_blank" rel="noopener"
+         class="video-thumb-link">
+        <img src="https://img.youtube.com/vi/5Alg8VI7oi0/hqdefault.jpg" alt="">
+        <span class="work-meta">
+      2025 / MV
+    </span>
+      </a>
+      <p>I love you~恋のため息~ / mif。</p>
+    </div>    
+    <div class="work-item">
+      <a href="https://www.youtube.com/watch?v=5dueiWg_YFY"
+         target="_blank" rel="noopener"
+         class="video-thumb-link">
+        <img src="https://img.youtube.com/vi/5dueiWg_YFY/hqdefault.jpg" alt="">
+        <span class="work-meta">
+      2024 / MV
+    </span>
+      </a>
+      <p>星になる／歌ってみた【セラフィー】</p>
+    </div>
+
+    <div class="work-item">
+      <a href="https://www.youtube.com/watch?v=G7oYT5ujp84"
+         target="_blank" rel="noopener"
+         class="video-thumb-link">
+        <img src="https://img.youtube.com/vi/G7oYT5ujp84/hqdefault.jpg" alt="">
+        <span class="work-meta">
+      2024 / MV
+    </span>
+      </a>
+      <p>ラブ マインド ガール / mif。</p>
+    </div>
+
+    
+
+
+    <div class="work-item">
+      <a href="https://www.youtube.com/watch?v=eKShdyfsANU"
+         target="_blank" rel="noopener"
+         class="video-thumb-link">
+        <img src="https://img.youtube.com/vi/eKShdyfsANU/hqdefault.jpg" alt="">
+        <span class="work-meta">
+      2023 / MV
+    </span>
+      </a>
+      <p>トロピカル☆マーメイド / めろくる</p>
+    </div>
+
+ 
+
+<div class="work-item">
+      <a href="https://www.youtube.com/watch?v=X4Y_ST_ORSk"
+         target="_blank" rel="noopener"
+         class="video-thumb-link">
+        <img src="https://img.youtube.com/vi/X4Y_ST_ORSk/hqdefault.jpg" alt="">
+        <span class="work-meta">
+      2023 / MV
+    </span>
+      </a>
+      <p>CHANGE!! / めろくる feat. 初音ミク</p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('.site-header');
+  let shrinked = false;
+
+  window.addEventListener('scroll', () => {
+    if (!shrinked && window.scrollY > 50) {
+      header.classList.add('is-shrink');
+      shrinked = true; // 縮んだ状態を維持
+    }
+  });
+});
+</script>
